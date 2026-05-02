@@ -1,0 +1,122 @@
+<?xml version="1.0" ?>
+<mujoco model="cricket_testing_scene">
+
+  <option timestep="0.001" gravity="0 0 -9.81"/>
+
+  <default>
+    <default class="stump">
+      <!-- cylinder half-length = 0.3555, so centre must be z=0.3555 -->
+      <geom type="cylinder"
+            size="0.0143 0.3555"
+            friction="1.0 0.1 0.1"
+            solref="0.01 1"
+            solimp="0.9 0.95 0.001"/>
+    </default>
+
+    <default class="ball">
+      <geom type="sphere"
+            size="0.036"
+            mass="0.163"
+            friction="0.8 0.1 0.1"
+            solref="0.005 1"
+            solimp="0.9 0.95 0.001"/>
+      <joint type="free" damping="0.01"/>
+    </default>
+
+    <default class="pitch">
+      <geom friction="1.5 0.1 0.1"/>
+    </default>
+
+    <default class="batsman">
+      <geom friction="0.8 0.1 0.1"
+            solref="0.01 1"
+            solimp="0.9 0.95 0.001"/>
+    </default>
+  </default>
+
+  <worldbody>
+    <light directional="true" diffuse=".6 .6 .6" pos="0 0 10" dir="0 0 -1"/>
+    <light directional="true" diffuse=".3 .3 .3" pos="0 0 -10" dir="0 0 1"/>
+
+    <!-- Pitch surface at z = 0 -->
+    <geom name="pitch_plane"
+          class="pitch"
+          type="plane"
+          size="3 20 0.1"
+          rgba="0.45 0.32 0.18 1"/>
+
+    <!-- Visual pitch thickness below the plane only -->
+    <geom name="pitch_box"
+          type="box"
+          pos="0 0 -0.06"
+          size="3 20 0.06"
+          rgba="0.45 0.32 0.18 1"
+          contype="0"
+          conaffinity="0"/>
+
+    <!-- Fixed stumps at batter end, Y = 0.
+         Cylinder geom is local z-centred at 0.3555, so bottom is z = 0. -->
+    <body name="left_stump" pos="-0.0843 0 0">
+      <geom name="left_stump_geom"
+            class="stump"
+            pos="0 0 0.3555"
+            rgba="1 1 1 1"/>
+    </body>
+
+    <body name="mid_stump" pos="0 0 0">
+      <geom name="mid_stump_geom"
+            class="stump"
+            pos="0 0 0.3555"
+            rgba="1 1 1 1"/>
+    </body>
+
+    <body name="right_stump" pos="0.0843 0 0">
+      <geom name="right_stump_geom"
+            class="stump"
+            pos="0 0 0.3555"
+            rgba="1 1 1 1"/>
+    </body>
+
+    <!-- Ball -->
+    <body name="ball" pos="0 18 1.8">
+      <joint name="ball_joint" class="ball"/>
+      <geom name="ball_geom"
+            class="ball"
+            rgba="0.8 0.05 0.05 1"/>
+    </body>
+
+    <!-- Batsman pad in front of stumps.
+         Ball travels from positive Y toward Y = 0.
+         Therefore pad must be at positive Y, before the stumps. -->
+    <body name="batsman_pad_lower" pos="-0.05 0.85 0.30">
+      <geom name="batsman_pad_lower_geom"
+            class="batsman"
+            type="capsule"
+            size="0.08 0.32"
+            mass="1.5"
+            rgba="0.3 0.3 0.7 0.7"
+            euler="0 1.57 0"/>
+    </body>
+
+    <body name="batsman_pad_upper" pos="-0.05 0.90 0.58">
+      <geom name="batsman_pad_upper_geom"
+            class="batsman"
+            type="capsule"
+            size="0.08 0.28"
+            mass="1.0"
+            rgba="0.3 0.3 0.7 0.7"
+            euler="0 1.57 0"/>
+    </body>
+
+    <body name="leg_guard" pos="-0.12 0.82 0.35">
+      <geom name="leg_guard_geom"
+            class="batsman"
+            type="cylinder"
+            size="0.03 0.18"
+            mass="0.3"
+            rgba="0.2 0.2 0.5 0.8"/>
+    </body>
+
+  </worldbody>
+
+</mujoco>

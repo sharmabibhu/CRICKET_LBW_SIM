@@ -1,0 +1,38 @@
+# Cricket LBW Simulation & ML Project Dependencies
+# Install with: pip install -r requirements.txt
+
+# Core Physics Simulation
+mujoco>=3.1.0
+
+# Neural Networks & GPU Support
+torch>=2.0.0
+torchvision>=0.15.0
+
+# Scientific Computing
+numpy>=1.24.0
+scipy>=1.10.0
+pandas>=1.5.0
+
+# Visualization & GUI
+matplotlib>=3.7.0
+Pillow>=9.5.0
+
+# System & Utilities
+tqdm>=4.65.0
+pyyaml>=6.0
+python-dateutil>=2.8.0
+
+# Optional: GPU Training (uncomment if using CUDA)
+# torch-cuda>=11.8  # For NVIDIA GPU support
+# pytorch-cuda::11.8  # Conda version
+
+# Development (optional)
+jupyter>=1.0.0
+ipython>=8.0.0
+black>=23.0.0
+pylint>=2.17.0
+
+# Version note:
+# MuJoCo 3.1.0+ required for full functionality
+# PyTorch 2.0+ for modern features
+# NumPy 1.24+ for Type hints support
